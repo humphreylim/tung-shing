@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<title>通勝日曆 Tung Shing</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a9cdb9">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<div class="wall" id="top">
+  <div class="topbar">
+    <div class="lang" role="group" id="lang"><button data-lang="zh" lang="zh-Hant-HK">中文</button><button data-lang="en" lang="en">English</button></div>
+    <a href="#about" data-t="what">這是甚麼？</a>
+  </div>
+  <div class="card" id="card">
+    <header class="crest">
+      <div class="ribbon" id="ribbon"><b>丁財兩旺</b><i></i><b>出入平安</b></div>
+      <div class="wish">
+        <svg class="lantern" viewBox="0 0 60 92" aria-hidden="true"><use href="#lantern"/></svg>
+        <h1 id="wish"><span>恭</span><span>喜</span><span>發</span><span>財</span></h1>
+        <svg class="lantern" viewBox="0 0 60 92" aria-hidden="true"><use href="#lantern"/></svg>
+      </div>
+    </header>
+    <div class="pad" id="pad">
+      <div class="bind"><i></i><i></i></div>
+      <div class="sheets">
+        <article class="sheet" id="under" aria-hidden="true"></article>
+        <article class="sheet" id="sheet" tabindex="0"></article>
+        <div class="stub"></div>
+      </div>
+      <div class="edge" id="edge"></div>
+    </div>
+    <footer class="maker"><label for="shop" class="sr" data-t="shopLabel">印在日曆上的店名</label><input id="shop" value="福興茶樓" autocomplete="off" spellcheck="false"><span data-t="gift">敬贈</span></footer>
+  </div>
+
+  <nav class="tools" data-a="controls" aria-label="日曆控制">
+    <button id="back" data-t="back">貼返</button>
+    <button id="tear" class="main" data-t="tear">撕一張</button>
+    <button id="now" data-t="now">今日</button>
+  </nav>
+  <div class="tools second">
+    <label class="jump" for="date"><span data-t="jump">揀日子</span><input id="date" type="date" min="1901-01-01" max="2099-12-30"></label>
+    <button id="sound" aria-pressed="true"></button>
+  </div>
+  <nav class="links" data-a="sections" aria-label="頁內導覽"><a href="#month" data-t="toMonth">月曆</a><a href="#good-days" data-t="toDays">擇日</a><a href="#my-sign" data-t="toSign">生肖</a><a href="#terms" data-t="toTerms">節氣</a><a data-feedback hidden data-t="toSay">意見</a></nav>
+</div>
+
+<main>
+  <section class="notes" id="today" aria-live="polite"></section>
+
+  <section class="eighties" id="eighties">
+    <h2 data-t="h80">八十年代的今日</h2>
+    <p data-t="p80">揀一個年份，把那年的日曆掛上牆。</p>
+    <div class="years" id="years"></div>
+  </section>
+
+  <section class="month" id="month">
+    <div class="bar"><button id="prev-month" data-a="prev" aria-label="上個月">‹</button><h2 id="month-name"></h2><button id="next-month" data-a="next" aria-label="下個月">›</button></div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section class="finder" id="good-days">
+    <h2 data-t="hDays">擇好日子</h2>
+    <div class="form">
+      <label for="want"><span data-t="want">我想</span><select id="want"></select></label>
+      <label for="from"><span data-t="from">由哪天開始</span><input id="from" type="date" min="1901-01-01" max="2099-12-30"></label>
+      <label class="tick" for="free"><input id="free" type="checkbox"><span data-t="free">只看星期六、日和假期</span></label>
+      <label class="tick" for="safe"><input id="safe" type="checkbox" checked><span data-t="safe">避開與我生肖相沖的日子</span></label>
+    </div>
+    <ol id="found"></ol>
+    <button id="more" class="plain" data-t="more">再看多幾日</button>
+  </section>
+
+  <section class="sign" id="my-sign">
+    <h2 data-t="hSign">我的生肖</h2>
+    <div class="form">
+      <label for="born"><span data-t="born">出生日期</span><input id="born" type="date" min="1901-01-01" max="2099-12-30"></label>
+      <label for="hour"><span data-t="hour">出生時辰</span><select id="hour"></select></label>
+    </div>
+    <div id="me"></div>
+  </section>
+
+  <section class="terms" id="terms">
+    <h2 id="terms-name"></h2>
+    <div id="term-list" class="termlist"></div>
+  </section>
+
+  <section class="about" id="about"></section>
+
+  <section class="say" id="feedback" data-feedback hidden>
+    <h2 data-t="hSay">你記得的日曆是怎樣的？</h2>
+    <p data-t="pSay">有甚麼寫錯了，或者跟你家裏那本不同，請告訴我們。按鈕會打開一份簡短的Google表格。</p>
+    <a data-feedback class="ask"><span lang="en">Feedback</span> <span lang="zh-Hant-HK">意見</span></a>
+  </section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="lantern">
+    <path d="M30 0v12" stroke="#f7c51e" stroke-width="2"/>
+    <rect x="19" y="11" width="22" height="6" rx="1" fill="#f7c51e"/>
+    <path d="M12 17h36c10 9 10 31 0 40H12C2 48 2 26 12 17z" fill="#ef3b24"/>
+    <path d="M48 17c10 9 10 31 0 40H36c8-9 8-31 0-40z" fill="#a80f16"/>
+    <path d="M30 17v40M20 17c-7 10-7 30 0 40M40 17c7 10 7 30 0 40" fill="none" stroke="#f7c51e" stroke-width="1.4"/>
+    <rect x="19" y="57" width="22" height="6" rx="1" fill="#f7c51e"/>
+    <path d="M22 63v20M26 63v25M30 63v28M34 63v25M38 63v20" stroke="#f7c51e" stroke-width="1.8"/>
+  </g>
+</defs></svg>
+
+<script src="shell.js"></script>
+<script src="lunar.js"></script>
+<script src="data.js"></script>
+<script src="almanac.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

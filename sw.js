@@ -1,0 +1,5 @@
+// Keeps the whole calendar on the phone, so it opens with no signal. VERSION is filled in by tools/sync.mjs.
+const VERSION = '543d0600c8b8', FILES = ["./","almanac.js","app.js","app.webmanifest","data.js","fonts/brush.woff2","fonts/brush2.woff2","fonts/cuts.woff2","fonts/poster.woff2","fonts/press.woff2","fonts/round.woff2","fonts/round2.woff2","fonts/script.woff2","fonts/zodiac.woff2","icon-180.png","icon-192.png","icon-512.png","icon-mask.png","index.html","licences.txt","lunar.js","privacy.html","shell.css","shell.js","style.css","support.html","words.js"];
+addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => skipWaiting())));
+addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => clients.claim())));
+addEventListener('fetch', e => { if (e.request.method === 'GET' && new URL(e.request.url).origin === location.origin) e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request))) });

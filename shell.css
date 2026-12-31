@@ -1,0 +1,8 @@
+/* Only what the app and the installable web page add to the calendar. */
+.shell-notes a{color:inherit}
+.install{position:sticky;top:0;z-index:45;background:var(--card);padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+.install[hidden]{display:none}
+.install button{display:block;width:100%;max-width:460px;margin:auto;min-height:52px;border:0;border-radius:4px;background:var(--gold);color:var(--card);font:800 20px/1.2 var(--round)}
+.in-app{-webkit-text-size-adjust:100%;-webkit-touch-callout:none}
+/* The iPhone's own date box ignores the page's sizes and runs off the side of the screen. */
+@supports (-webkit-touch-callout:none){input[type=date]{-webkit-appearance:none;appearance:none}input[type=date]::-webkit-date-and-time-value{text-align:start}}
