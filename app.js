@@ -160,6 +160,13 @@ function go(d, up) {
   if (up && innerWidth < 900) scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' });
 }
 
+// The buttons sit below the sheet. After a press, if its top is off a phone's screen, go up to show the new page.
+// Beside the month list on a wide screen, move only when the day number itself is out of sight.
+function lift() {
+  const s = $('sheet'), n = s.querySelector('.hero').getBoundingClientRect();
+  if (innerWidth < 900 ? s.getBoundingClientRect().top < 0 : n.top + n.height / 2 < 0) scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' });
+}
+
 // ---------- tearing ----------
 let audio;
 function rip() {
@@ -210,14 +217,14 @@ function tear(dir = -1, from = 0) {
   go(shift(day, 1));
 }
 
-function putBack() {
+function putBack(done) {
   if (serial(day) <= serial(FIRST)) return;
   const prev = shift(day, -1);
-  if (still.matches) return go(prev);
+  if (still.matches) { go(prev); return done?.() }
   const ghost = $('sheet').cloneNode(false), layer = loose(ghost);
   draw(ghost, prev); ghost.classList.add('torn');
   ghost.style.transformOrigin = '0 0';
-  ghost.animate([{ transform: 'translate(-30%,90%) rotate(34deg)', opacity: 0 }, { transform: 'translate(-4%,12%) rotate(9deg)', opacity: 1, offset: .6 }, { transform: 'none' }], { duration: 380, easing: 'ease-out', fill: 'forwards' }).onfinish = () => { go(prev); layer.remove() };
+  ghost.animate([{ transform: 'translate(-30%,90%) rotate(34deg)', opacity: 0 }, { transform: 'translate(-4%,12%) rotate(9deg)', opacity: 1, offset: .6 }, { transform: 'none' }], { duration: 380, easing: 'ease-out', fill: 'forwards' }).onfinish = () => { go(prev); layer.remove(); done?.() };
 }
 
 {
@@ -354,7 +361,7 @@ function termList() {
 $('term-list').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(parse(b.dataset.d), true) });
 
 // ---------- controls ----------
-$('tear').onclick = () => tear(); $('back').onclick = putBack; $('now').onclick = () => go(today());
+$('tear').onclick = () => { tear(); lift() }; $('back').onclick = () => putBack(lift); $('now').onclick = () => { go(today()); lift() };
 $('date').addEventListener('change', () => go(parse($('date').value)));
 const soundLabel = () => { $('sound').textContent = T.sound[+sound]; $('sound').setAttribute('aria-pressed', sound) };
 $('sound').onclick = () => { sound = !sound; store.set('sound', sound); soundLabel() };
@@ -378,14 +385,30 @@ function words() {
   pick('want', T.wants); pick('hour', T.hours, `<option value="">${T.unsure}</option>`);
   const paras = list => list.map(p => `<p>${p}</p>`).join('');
   $('about').innerHTML = `<h2>${T.hAbout}</h2>${paras(T.intro)}
+    <div class="warn"><h3>${T.fun}</h3>${paras(T.notice)}</div>
     <h3>${T.hUse}</h3><ul>${T.use.map(p => `<li>${p}</li>`).join('')}</ul>
     <h3>${T.hNote}</h3>${paras(T.note)}
     <h3>${T.hHistory}</h3>${paras(T.history)}<p class="src">${T.sources}${SOURCES.map(s => `<a href="${s[2]}" target="_blank" rel="noopener">${s[lang === 'en' ? 1 : 0]}</a>`).join(lang === 'en' ? ', ' : '、')}</p>
     <details><summary>${T.hWorked}</summary>${paras(T.worked)}</details>`;
+  // The notice is always in both languages, because the page may open in one the reader does not know.
+  $('tell').innerHTML = [T, lang === 'en' ? UI.zh : UI.en].map((t, i) => `<div lang="${t.code}"><h2${i ? '' : ' id="tell-first"'}>${t.fun}</h2>${paras(t.notice)}</div>`).join('');
   document.querySelectorAll('[data-feedback]').forEach(e => { e.hidden = !FEEDBACK; if (FEEDBACK && e.tagName === 'A') { e.href = FEEDBACK; e.target = '_blank'; e.rel = 'noopener' } });
   if (tip) tip.textContent = T.hint;
   soundLabel();
 }
+// ---------- the "for fun only" notice ----------
+// Covers the calendar until the reader has pressed the button once on this device. The strip above the calendar opens it again.
+const agreed = () => store.get('fun', false);
+let then;
+function tell(next) {
+  const d = $('notice');
+  then = next; d.showModal ? d.showModal() : d.setAttribute('open', '');
+  $('tell').scrollTop = 0;
+}
+$('fun').onclick = () => tell();
+$('ok').onclick = () => { const d = $('notice'); store.set('fun', true); d.close ? d.close() : d.removeAttribute('open'); then?.(); then = null };
+$('notice').addEventListener('cancel', e => { if (then) e.preventDefault() });
+
 let asked = null;
 function speak(to) {
   if (asked) { asked = to; return }
@@ -435,7 +458,9 @@ function start(saved = {}) {
   if (saved?.day) { day = clamp(saved.day); view = { y: day.y, m: day.m } }
   $('from').value = iso(today()); $('born').value = born ? iso(born) : ''; $('hour').value = bornHour;
   if (saved?.want) { $('want').value = saved.want; $('from').value = saved.from === saved.on ? current : saved.from; $('free').checked = saved.free; $('safe').checked = saved.safe }
-  render(); me(); find(); if (!saved?.day) hint(true);
+  render(); me(); find();
+  const swipe = () => { if (!saved?.day) hint(true) };
+  if (agreed()) swipe(); else tell(swipe);
 }
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ day, on: current, lang, want: $('want').value, from: $('from').value, free: $('free').checked, safe: $('safe').checked }));

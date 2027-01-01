@@ -28,7 +28,7 @@
         ? '<h3>Privacy</h3><p>Everything is worked out on your phone. Your birthday and settings are kept there and are never sent to us or to anyone else. There are no ads and no accounts. <a href="privacy.html">Privacy policy</a> · <a href="support.html">Help and support</a></p>'
         : '<h3>私隱</h3><p>所有資料都在你的手機上計算。你輸入的生日和設定只存在手機內，不會傳送給我們或任何人。沒有廣告，也不用登記。<a href="privacy.html">私隱政策</a> · <a href="support.html">使用說明及支援</a></p>';
       const credits = document.createElement('details');
-      credits.innerHTML = `<summary>${en ? 'Credits and licences' : '鳴謝及版權'}</summary><p lang="en">Lunar calendar: lunar-javascript 1.7.9, © 2018 6tail, MIT License. Holiday table: holidays, © Vacanza Team and contributors, MIT License. Typefaces, cut down to the characters used here: Chiron GoRound TC, Yuji Boku, LXGW WenKai TC, Besley, Archivo, Noto Emoji and Noto Sans Symbols, © their authors, SIL Open Font License 1.1; Yellowtail, © Astigmatic, Apache License 2.0. <a href="licences.txt">Full licence texts</a></p>`;
+      credits.innerHTML = `<summary>${en ? 'Credits and licences' : '鳴謝及版權'}</summary><p lang="en">Lunar calendar: lunar-javascript 1.7.9, © 2018 6tail, MIT License. Holiday table: holidays, © Vacanza Team and contributors, MIT License. Typefaces, cut down to the characters used here: Chiron GoRound TC, Yuji Boku, LXGW WenKai TC, Besley, Archivo, Noto Emoji and Noto Sans Symbols, © their authors, SIL Open Font License 1.1; Yellowtail, © Astigmatic, Apache License 2.0. <a href="licences.html">Full licence texts</a></p>`;
       box.append(credits); about.append(box);
     };
     new MutationObserver(add).observe(about, { childList: true }); add();

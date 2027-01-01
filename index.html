@@ -16,6 +16,7 @@
     <div class="lang" role="group" id="lang"><button data-lang="zh" lang="zh-Hant-HK">中文</button><button data-lang="en" lang="en">English</button></div>
     <a href="#about" data-t="what">這是甚麼？</a>
   </div>
+  <button class="fun" id="fun" aria-haspopup="dialog"><b data-t="fun">只供懷舊和娛樂，不是真的</b><span data-t="funMore">詳情</span></button>
   <div class="card" id="card">
     <header class="crest">
       <div class="ribbon" id="ribbon"><b>丁財兩旺</b><i></i><b>出入平安</b></div>
@@ -65,6 +66,7 @@
 
   <section class="finder" id="good-days">
     <h2 data-t="hDays">擇好日子</h2>
+    <p data-t="pDays">只供娛樂，請勿用來揀真正的日子。</p>
     <div class="form">
       <label for="want"><span data-t="want">我想</span><select id="want"></select></label>
       <label for="from"><span data-t="from">由哪天開始</span><input id="from" type="date" min="1901-01-01" max="2099-12-30"></label>
@@ -77,6 +79,7 @@
 
   <section class="sign" id="my-sign">
     <h2 data-t="hSign">我的生肖</h2>
+    <p data-t="pSign">只供娛樂，不能預知你的將來。</p>
     <div class="form">
       <label for="born"><span data-t="born">出生日期</span><input id="born" type="date" min="1901-01-01" max="2099-12-30"></label>
       <label for="hour"><span data-t="hour">出生時辰</span><select id="hour"></select></label>
@@ -97,6 +100,11 @@
     <a data-feedback class="ask"><span lang="en">Feedback</span> <span lang="zh-Hant-HK">意見</span></a>
   </section>
 </main>
+
+<dialog id="notice" aria-labelledby="tell-first">
+  <div class="tell" id="tell"></div>
+  <button id="ok" autofocus><span lang="zh-Hant-HK">明白</span> <span lang="en">I understand</span></button>
+</dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <g id="lantern">
